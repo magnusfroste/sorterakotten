@@ -1,0 +1,11 @@
+{
+  "name": "Sortera med Kotten",
+  "short_name": "Sortera",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1e6",
+  "theme_color": "#2f7d4f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

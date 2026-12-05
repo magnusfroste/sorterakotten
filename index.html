@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar). -->
+  <title>Sortera med Kotten – störst, minst, lika</title>
+  <meta name="description" content="Jämför och sortera med Kotten: tryck på den största och minsta, lägg i ordning, sortera i korgar efter färg, form och storlek, och se var det är flest. För förskolan.">
+  <meta name="theme-color" content="#2f7d4f">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <button class="icon-button" id="home" type="button" aria-label="Tillbaka till bilderna" hidden>🏠</button>
+      <div class="progress" id="progress" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"></div>
+      <button class="icon-button" id="speak" type="button" aria-label="Säg det igen">🗣️</button>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: Kotten and four pictures – nothing to read -->
+    <section class="screen" id="start">
+      <div class="hello">
+        <button class="kotten-button" id="hello" type="button" aria-label="Kotten säger hej"><img src="kotten/hej.svg" alt="Kotten vinkar"></button>
+        <p class="bubble" id="hello-text">Hej! Jag är Kotten. Vad vill du göra? Tryck på en bild.</p>
+      </div>
+      <div class="menu" id="menu"></div>
+      <p class="stars" id="best" aria-live="polite"></p>
+      <details class="adult">
+        <summary>För vuxna</summary>
+        <p><b>Vad barnet övar:</b> att jämföra och sortera – störst och minst, lika stora, i ordning från minst till störst, att sortera efter färg, form och storlek, och att se var det är flest och färst.</p>
+        <p><b>Lpfö 18, matematik:</b> förskolan ska ge varje barn förutsättningar att utveckla sin förmåga att urskilja, uttrycka, undersöka och använda matematiska begrepp och sambanden mellan dem – här storlek, form, mängd och jämförelse – och att föra och följa resonemang. Varje barn ska också få utveckla förståelse för storheter, mängd och antal.</p>
+        <p><b>Prata om det tillsammans:</b></p>
+        <ul>
+          <li>Fråga ”hur vet du att den är störst?” – låt barnet visa med händerna eller lägga sakerna bredvid varandra.</li>
+          <li>Sortera på riktigt efteråt: leksaker efter färg, skor efter storlek, kottar och stenar i skogen.</li>
+          <li>Säg orden högt: stor, större, störst – liten, mindre, minst – lika många, flest, färst.</li>
+        </ul>
+        <p>Allt läses upp av Kotten, och bilderna visar vad barnet ska göra – barnet behöver inte kunna läsa. Fel kostar ingenting: Kotten ger en ledtråd, och efter två försök visar Kotten svaret. Ingen tid, inga poäng att förlora.</p>
+        <p>Inga konton, ingen reklam och inga uppgifter om barnet. Det enda som sparas är hur långt barnet kommit, och bara på den här enheten.</p>
+        <p>Röst: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</p>
+        <p>Kotten är Skolappars figur. Bilderna är ritade för appen.</p>
+      </details>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- A task: the play area, and Kotten saying what to do -->
+    <section class="screen" id="task" hidden>
+      <div class="stage" id="stage"></div>
+      <div class="say">
+        <img class="kotten" id="kotten" src="kotten/vantar.svg" alt="Kotten">
+        <p class="bubble" id="prompt" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, and one big way on -->
+    <section class="screen" id="done" hidden>
+      <div class="hero">
+        <img class="kotten big" src="kotten/jublar.svg" alt="Kotten jublar">
+        <div class="reward" id="reward" aria-hidden="true"></div>
+      </div>
+      <p class="stars" id="result"></p>
+      <div class="done-buttons">
+        <button class="primary" id="again" type="button" aria-label="En gång till">↻ <span>En gång till</span></button>
+        <button class="secondary" id="back" type="button" aria-label="Tillbaka till bilderna">🏠</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
