@@ -14,7 +14,7 @@ Four pictures on the start screen, each a round of five tasks, then Kotten cheer
    order. Level 1 shows faint outlines in the slots; later the sizes are closer.
 3. **Sortera** – two baskets, each with a sign: by colour (balls), by shape (blocks), then by size
    ("alla stora i den här korgen"). Drag a thing into a basket, or tap it and then the basket.
-4. **Flest och färst** – two groups of 1–6, laid out like the dots on a die so they can be seen at
+4. **Flest och minst** – two groups of 1–6, laid out like the dots on a die so they can be seen at
    a glance; tap where there are most / fewest. The numbers appear afterwards.
 
 Every instruction is a recorded line (Kotten says it; the speech bubble shows the text for the adult;
@@ -25,13 +25,13 @@ first try in a row and down when Kotten had to show.
 ## Lpfö 18 (förskolan's curriculum – no centralt innehåll, so `curriculum.json` is `[]`)
 - Förskolan ska ge varje barn förutsättningar att utveckla sin förmåga att urskilja, uttrycka,
   undersöka och använda matematiska begrepp och sambanden mellan begreppen – här storlek, form,
-  färg, mängd och jämförelse (störst, minst, lika, flest, färst).
+  färg, mängd och jämförelse (störst, minst, lika, flest, minst).
 - … förståelse för storheter, mängd och antal (sortering, ordning från minst till störst).
 - … förmåga att föra och följa resonemang (varför hör den hemma i den här korgen?).
 
 ## Files
 - `tasks.js` – the tasks (and `SAY`, the text of each line) · `app.js` – the engine · `style.css`
-- `ljud/` – 30 recorded lines (Shipholm `speak`, voice `omni`), texts in `ljud/lines.json`
+- `ljud/` – 30 recorded lines (Shipholm `speak`, voice `malin`, ElevenLabs), texts in `ljud/lines.json`
 - `bilder/` – the pictures: the apple drawn with Shipholm `draw`; stone, pine cone, balls, blocks and
   basket drawn by hand as SVG in the same style
 - `kotten/` – Skolappar's official Kotten pictures (skolappar.org/kotten/<mood>.svg)
@@ -39,7 +39,7 @@ first try in a row and down when Kotten had to show.
 ## Play data
 Through Skolappar's snippet (`window.skolappar?.event`): `round_start`, `round_done` (percent right on
 the first try), `hint` (every wrong try), `sound_off`, and `level` as one number per activity and
-level: störst/minst 1–3, i ordning 4–6, sortera 7–9, flest/färst 10–12.
+level: störst/minst 1–3, i ordning 4–6, sortera 7–9, flest/minst 10–12.
 
 Nothing is saved except levels, best stars and the sound setting, in `localStorage` on the device.
-The voice `omni` needs its attribution line (it is in "För vuxna" and under it).
+The voice is credited as "Röst: Malin (ElevenLabs)" in "För vuxna" and under it.

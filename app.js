@@ -67,6 +67,8 @@ function paintSound() {
 
 // ---- speech: recorded lines (ljud/<id>.mp3), the same voice on every device and offline too. No browser
 // speech, not even as a fallback: without the file the line is simply not heard – Kotten's bubble shows it. ----
+// the app's version on every file: a re-recorded line is not played from an old cache
+const LINES_V = document.querySelector('meta[name="skolappar:version"]')?.content?.trim() || '';
 let playing = null;
 let stopPlaying = null;
 let current = 'hej';
@@ -74,7 +76,7 @@ function speak(id) {
   if (stopPlaying) stopPlaying();
   return new Promise((resolve) => {
     if (!soundOn || !id) { resolve(); return; }
-    const line = new Audio(`ljud/${id}.mp3`);
+    const line = new Audio(`ljud/${id}.mp3?v=${LINES_V}`);
     playing = line;
     const end = () => {
       if (playing === line) { playing = null; stopPlaying = null; }

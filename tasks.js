@@ -45,9 +45,9 @@ export const SAY = {
   'hint-storlek': 'Nästan! Är den stor eller liten?',
   'valj-korg': 'Tryck på korgen där den ska ligga.',
   flest: 'Var är det flest? Tryck där det finns flest.',
-  farst: 'Var är det färst? Tryck där det finns färst.',
+  farst: 'Var är det minst? Tryck där det finns minst.',
   'hint-flest': 'Nästan! Vi räknar tillsammans. Peka på varje sak. Var är det flest?',
-  'hint-farst': 'Nästan! Vi räknar tillsammans. Peka på varje sak. Var är det färst?',
+  'hint-farst': 'Nästan! Vi räknar tillsammans. Peka på varje sak. Var är det minst?',
   'ratt-1': 'Ja! Det stämmer.',
   'ratt-2': 'Bra! Precis så.',
   'ratt-3': 'Snyggt gjort!',
@@ -61,7 +61,7 @@ export const ACTIVITIES = [
   { id: 'storlek', label: 'Störst och minst' },
   { id: 'ordning', label: 'I ordning' },
   { id: 'sortera', label: 'Sortera' },
-  { id: 'flest', label: 'Flest och färst' },
+  { id: 'flest', label: 'Flest och minst' },
 ];
 
 const KINDS = {
@@ -153,7 +153,7 @@ function sortTask(level, by) {
   };
 }
 
-// ---- flest / färst ----
+// ---- flest / minst (the id 'farst' is kept: it names the sound file and the saved progress) ----
 function groupsTask(level, ask) {
   const gap = level === 1 ? 3 : level === 2 ? 2 : 1;
   let a, b;
@@ -180,6 +180,6 @@ export function makeRound(activity, level) {
   }
   if (activity === 'ordning') return Array.from({ length: APP.roundLength }, (_, i) => orderTask(L, kinds[i]));
   if (activity === 'sortera') return ['farg', 'farg', 'form', 'form', 'storlek'].map((by) => sortTask(L, by));
-  // flest / färst
+  // flest / minst
   return shuffle(['flest', 'flest', 'farst', 'farst', pick(['flest', 'farst'])]).map((ask) => groupsTask(L, ask));
 }
